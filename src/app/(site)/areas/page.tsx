@@ -32,7 +32,7 @@ export default function AreasPage() {
       <section className="sx-section">
         <div className="sx-wrap">
           <div className="sx-head">
-            <Kicker num="01">Stone, landscape &amp; excavation</Kicker>
+            <Kicker>Stone, landscape &amp; excavation</Kicker>
             <h2 className="sx-h2">Where we build</h2>
           </div>
           <div className="sx-areas">
@@ -51,30 +51,17 @@ export default function AreasPage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="sx-section sx-section--mist sx-section--rounded" style={{ marginBottom: "1.25rem" }}>
-        <div className="sx-wrap">
-          <div className="sx-head sx-head--split">
-            <div>
-              <Kicker num="02">Winter</Kicker>
-              <h2 className="sx-h2">Commercial snow removal</h2>
-            </div>
-            <p className="sx-lede">Plowing, salting and haul-outs for commercial and industrial properties.</p>
+          <div className="sx-head" style={{ marginTop: "4rem", marginBottom: "1.5rem" }}>
+            <Kicker>Winter</Kicker>
+            <h2 className="sx-h2">Commercial snow removal</h2>
           </div>
-          <div className="sx-areas" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+          <ul className="sx-chips">
             {snowTowns.map((t) => (
-              <Link key={t.slug} href={`/services/commercial-snow-removal/${t.slug}`} className="sx-area">
-                <div className="sx-area__body">
-                  <h3 className="sx-h3">{t.name}</h3>
-                  <p className="sx-body">{t.communities.slice(0, 3).join(" · ")}</p>
-                  <span className="sx-link">
-                    Snow removal <ArrowRight size={16} aria-hidden />
-                  </span>
-                </div>
-              </Link>
+              <li key={t.slug}>
+                <Link href={`/services/commercial-snow-removal/${t.slug}`}>{t.name}</Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
       <CtaBand />

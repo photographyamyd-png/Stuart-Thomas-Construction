@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, FileText } from "lucide-react";
-import { CtaBand } from "@/components/site/CtaBand";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHead } from "@/components/site/PageHead";
 import { JsonLdScript } from "@/components/seo/JsonLd";
@@ -47,7 +46,7 @@ export default function RediRockPage() {
       <section className="sx-section">
         <div className="sx-wrap sx-split">
           <div>
-            <Kicker num="01">What we install</Kicker>
+            <Kicker>What we install</Kicker>
             <h2 className="sx-h2">Installer scope</h2>
             <ul className="sx-checks">
               {rediRockInstallerScope.map((s) => (
@@ -71,7 +70,7 @@ export default function RediRockPage() {
       <section className="sx-section sx-section--mist sx-section--rounded">
         <div className="sx-wrap">
           <div className="sx-head">
-            <Kicker num="02">Systems</Kicker>
+            <Kicker>Systems</Kicker>
             <h2 className="sx-h2">Redi-Rock product lines</h2>
           </div>
           <div className="sx-subs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
@@ -82,12 +81,8 @@ export default function RediRockPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="sx-section">
-        <div className="sx-wrap">
-          <div className="sx-head">
-            <Kicker num="03">Compare</Kicker>
+          <div className="sx-head" style={{ marginTop: "3.5rem" }}>
+            <Kicker>Compare</Kicker>
             <h2 className="sx-h2">Armour stone or Redi-Rock?</h2>
           </div>
           <div className="sx-subs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
@@ -112,7 +107,7 @@ export default function RediRockPage() {
       <section id="resources" className="sx-section" style={{ paddingTop: 0 }}>
         <div className="sx-wrap">
           <div className="sx-head">
-            <Kicker num="04">Resources</Kicker>
+            <Kicker>Resources</Kicker>
             <h2 className="sx-h2">Brochures</h2>
             <p className="sx-body">{rediRockAttribution.brochureLabel}</p>
           </div>
@@ -135,9 +130,11 @@ export default function RediRockPage() {
               Natural armour stone <ArrowRight size={16} aria-hidden />
             </Link>
           </p>
+          <div className="sx-btn-row">
+            <Link href="/contact#quote" className="sx-btn sx-btn--green">Book a site visit</Link>
+          </div>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

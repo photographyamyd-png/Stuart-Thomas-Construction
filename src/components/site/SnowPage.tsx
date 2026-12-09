@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck, Snowflake, Tractor } from "lucide-react";
+import { Check, Clock, MapPin, Phone, ShieldCheck, Snowflake, Tractor } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 import { Faq } from "./Faq";
 import { Kicker } from "./Kicker";
@@ -22,6 +22,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
   const service = getServiceBySlug("commercial-snow-removal")!;
   const where = town ? town.inName : "Midland, Penetanguishene, Tay & Tiny Township";
   const base = "/services/commercial-snow-removal";
+  const localTown: SnowTown | undefined = town;
   const faqs = town ? [...town.faqs, ...service.faqs.slice(0, 2)] : service.faqs;
 
   return (
@@ -55,20 +56,99 @@ export function SnowPage({ town }: { town?: SnowTown }) {
             <Phone size={18} aria-hidden /> {site.phoneDisplay}
           </a>
         </div>
+        {!town ? (
+          <ul className="sx-chips" aria-label="Towns we cover">
+            {snowTowns.map((t) => (
+              <li key={t.slug}>
+                <Link href={`${base}/${t.slug}`}>{t.name}</Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </PageHead>
+
+      {town ? (
+        <>
+      {/* Properties + photo */}
+      <section className="sx-section sx-section--mist sx-section--rounded">
+        <div className="sx-wrap sx-split">
+          <div className="sx-winter__media" style={{ minHeight: "26rem" }}>
+            <Image src={serviceGallery["commercial-snow-removal"][1].src} alt="Loaders ready for commercial snow clearing" fill sizes="(min-width: 960px) 45vw, 90vw" />
+          </div>
+          <div>
+            <Kicker>{localTown ? `${localTown.name}, Ontario` : "Who we serve"}</Kicker>
+            <h2 className="sx-h2">{localTown ? `Snow removal built for ${localTown.name}` : "Built for businesses that can't close"}</h2>
+            {localTown ? <p className="sx-lede">{localTown.local}</p> : null}
+            <ul className="sx-checks">
+              {(localTown ? localTown.propertyFocus : ["Factories & manufacturing", "Warehouses & logistics", "Offices & medical buildings", "Retail plazas & restaurants", "Industrial yards & truck courts"]).map((p) => (
+                <li key={p}>
+                  <Check size={20} aria-hidden />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            {!localTown ? (
+              <div className="sx-reasons" style={{ marginTop: "2rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+                {strengths.map(({ icon: Icon, title, body }) => (
+                  <div key={title} className="sx-reason" style={{ padding: "1.25rem" }}>
+                    <span className="sx-reason__icon"><Icon size={20} aria-hidden /></span>
+                    <h3 className="sx-h3">{title}</h3>
+                    <p className="sx-body" style={{ marginTop: "0.4rem", fontSize: "0.95rem" }}>{body}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {localTown ? (
+              <>
+                <p className="sx-body" style={{ marginTop: "1.75rem", fontWeight: 600 }}>Areas we cover in and around {localTown.name}:</p>
+                <ul className="sx-chips">
+                  {localTown.communities.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </section>
 
       {/* Services */}
       <section className="sx-section">
         <div className="sx-wrap">
           <div className="sx-head sx-head--split">
             <div>
-              <Kicker num="01">Winter services</Kicker>
-              <h2 className="sx-h2">Snow and ice control for {town ? town.name : "commercial sites"}</h2>
+              <Kicker>Winter services</Kicker>
+              <h2 className="sx-h2">Snow and ice control services</h2>
             </div>
             <p className="sx-lede">
-              {town
-                ? town.local
-                : "Commercial and industrial properties only. We don't service residential driveways, so our equipment and crews are focused on keeping businesses open."}
+              Commercial and industrial properties only. We don&apos;t plow residential driveways, so our crews stay focused on keeping businesses open.
+            </p>
+          </div>
+          <div className="sx-subs">
+            {service.subServices.map((s) => (
+              <div key={s.title} className="sx-sub">
+                <span className="sx-sub__icon"><Snowflake size={20} aria-hidden /></span>
+                <h3 className="sx-h3">{s.title}</h3>
+                <p className="sx-body" style={{ marginTop: "0.5rem" }}>{s.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+        </>
+      ) : (
+        <>
+      {/* Services */}
+      <section className="sx-section">
+        <div className="sx-wrap">
+          <div className="sx-head sx-head--split">
+            <div>
+              <Kicker>Winter services</Kicker>
+              <h2 className="sx-h2">Snow and ice control services</h2>
+            </div>
+            <p className="sx-lede">
+              Commercial and industrial properties only. We don&apos;t plow residential driveways, so our crews stay focused on keeping businesses open.
             </p>
           </div>
           <div className="sx-subs">
@@ -90,21 +170,33 @@ export function SnowPage({ town }: { town?: SnowTown }) {
             <Image src={serviceGallery["commercial-snow-removal"][1].src} alt="Loaders ready for commercial snow clearing" fill sizes="(min-width: 960px) 45vw, 90vw" />
           </div>
           <div>
-            <Kicker num="02">Who we serve</Kicker>
-            <h2 className="sx-h2">Built for businesses that can&apos;t close</h2>
+            <Kicker>{localTown ? `${localTown.name}, Ontario` : "Who we serve"}</Kicker>
+            <h2 className="sx-h2">{localTown ? `Snow removal built for ${localTown.name}` : "Built for businesses that can't close"}</h2>
+            {localTown ? <p className="sx-lede">{localTown.local}</p> : null}
             <ul className="sx-checks">
-              {(town ? town.propertyFocus : ["Factories & manufacturing", "Warehouses & logistics", "Offices & medical buildings", "Retail plazas & restaurants", "Industrial yards & truck courts"]).map((p) => (
+              {(localTown ? localTown.propertyFocus : ["Factories & manufacturing", "Warehouses & logistics", "Offices & medical buildings", "Retail plazas & restaurants", "Industrial yards & truck courts"]).map((p) => (
                 <li key={p}>
                   <Check size={20} aria-hidden />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
-            {town ? (
+            {!localTown ? (
+              <div className="sx-reasons" style={{ marginTop: "2rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+                {strengths.map(({ icon: Icon, title, body }) => (
+                  <div key={title} className="sx-reason" style={{ padding: "1.25rem" }}>
+                    <span className="sx-reason__icon"><Icon size={20} aria-hidden /></span>
+                    <h3 className="sx-h3">{title}</h3>
+                    <p className="sx-body" style={{ marginTop: "0.4rem", fontSize: "0.95rem" }}>{body}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {localTown ? (
               <>
-                <p className="sx-body" style={{ marginTop: "1.75rem", fontWeight: 600 }}>Areas we cover in and around {town.name}:</p>
+                <p className="sx-body" style={{ marginTop: "1.75rem", fontWeight: 600 }}>Areas we cover in and around {localTown.name}:</p>
                 <ul className="sx-chips">
-                  {town.communities.map((c) => (
+                  {localTown.communities.map((c) => (
                     <li key={c}>{c}</li>
                   ))}
                 </ul>
@@ -114,91 +206,14 @@ export function SnowPage({ town }: { town?: SnowTown }) {
         </div>
       </section>
 
-      {/* Why */}
-      <section className="sx-section">
-        <div className="sx-wrap">
-          <div className="sx-head">
-            <Kicker num="03">Why Stuart Thomas</Kicker>
-            <h2 className="sx-h2">Reliable when the storm hits</h2>
-          </div>
-          <div className="sx-reasons" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            {strengths.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="sx-reason">
-                <span className="sx-reason__icon"><Icon size={22} aria-hidden /></span>
-                <h3 className="sx-h3">{title}</h3>
-                <p className="sx-body" style={{ marginTop: "0.5rem" }}>{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="sx-section sx-section--bay sx-section--rounded" style={{ overflow: "hidden" }}>
-        <div className="sx-topo" aria-hidden />
-        <div className="sx-wrap" style={{ position: "relative" }}>
-          <div className="sx-head">
-            <Kicker num="04">Getting set up</Kicker>
-            <h2 className="sx-h2">From walkthrough to first storm</h2>
-          </div>
-          <ol className="sx-steps">
-            {service.process.map((s, i) => (
-              <li key={s.title} className="sx-step">
-                <span className="sx-step__num">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="sx-h3">{s.title}</h3>
-                <p className="sx-body" style={{ marginTop: "0.6rem" }}>{s.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Towns */}
-      <section className="sx-section">
-        <div className="sx-wrap">
-          <div className="sx-head sx-head--split">
-            <div>
-              <Kicker num="05">Service area</Kicker>
-              <h2 className="sx-h2">{town ? "We also cover" : "Towns we cover"}</h2>
-            </div>
-            <p className="sx-lede">Commercial snow removal across North Simcoe, from our base in Tiny Township.</p>
-          </div>
-          <div className="sx-areas" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-            {snowTowns
-              .filter((t) => t.slug !== town?.slug)
-              .map((t) => (
-                <Link key={t.slug} href={`${base}/${t.slug}`} className="sx-area">
-                  <div className="sx-area__body">
-                    <span className="sx-reason__icon"><MapPin size={20} aria-hidden /></span>
-                    <h3 className="sx-h3">{t.name}</h3>
-                    <p className="sx-body">{t.communities.slice(0, 3).join(" · ")}</p>
-                    <span className="sx-link">
-                      Snow removal in {t.name} <ArrowRight size={16} aria-hidden />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            {town ? (
-              <Link href={base} className="sx-area">
-                <div className="sx-area__body">
-                  <span className="sx-reason__icon"><Snowflake size={20} aria-hidden /></span>
-                  <h3 className="sx-h3">All snow services</h3>
-                  <p className="sx-body">Plowing, salting, haul-outs and seasonal contracts.</p>
-                  <span className="sx-link">
-                    Overview <ArrowRight size={16} aria-hidden />
-                  </span>
-                </div>
-              </Link>
-            ) : null}
-          </div>
-        </div>
-      </section>
+        </>
+      )}
 
       {/* FAQ */}
-      <section className="sx-section" style={{ paddingTop: 0 }}>
+      <section className="sx-section">
         <div className="sx-wrap sx-split" style={{ alignItems: "start" }}>
           <div>
-            <Kicker num="06">FAQ</Kicker>
+            <Kicker>FAQ</Kicker>
             <h2 className="sx-h2">Snow removal questions</h2>
           </div>
           <Faq items={faqs} />
@@ -231,6 +246,20 @@ export function SnowPage({ town }: { town?: SnowTown }) {
                 </div>
               </li>
             </ul>
+            {town ? (
+              <p className="sx-body" style={{ marginTop: "1.5rem" }}>
+                Also serving{" "}
+                {snowTowns
+                  .filter((t) => t.slug !== town.slug)
+                  .map((t, i, arr) => (
+                    <span key={t.slug}>
+                      <Link href={`${base}/${t.slug}`} style={{ color: "#fff", textDecoration: "underline" }}>{t.name}</Link>
+                      {i < arr.length - 1 ? ", " : ". "}
+                    </span>
+                  ))}
+                <Link href={base} style={{ color: "#fff", textDecoration: "underline" }}>All snow services</Link>
+              </p>
+            ) : null}
           </div>
           <ContactForm variant="snow" defaultTown={town?.name} title="Commercial snow quote" />
         </div>

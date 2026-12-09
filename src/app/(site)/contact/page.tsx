@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHead } from "@/components/site/PageHead";
 import { JsonLdScript } from "@/components/seo/JsonLd";
-import { photos } from "@/data/rebuild";
+import { homeFaqs, photos } from "@/data/rebuild";
+import { Faq } from "@/components/site/Faq";
 import { site } from "@/data/site";
 import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -58,6 +59,17 @@ export default function ContactPage() {
           <div style={{ boxShadow: "none" }}>
             <ContactForm title="Request a site visit" />
           </div>
+        </div>
+      </section>
+
+      {/* 3. FAQ */}
+      <section className="sx-section sx-section--mist sx-section--rounded" style={{ marginBottom: "1.25rem" }}>
+        <div className="sx-wrap sx-split" style={{ alignItems: "start" }}>
+          <div>
+            <Kicker>Questions</Kicker>
+            <h2 className="sx-h2">Good to know</h2>
+          </div>
+          <Faq items={homeFaqs} />
         </div>
       </section>
     </>
