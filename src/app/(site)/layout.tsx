@@ -1,5 +1,6 @@
 import { Footer, CallBar } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { Motion } from "@/components/fx/Motion";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <CallBar />
+      <Motion />
     </div>
   );
 }
