@@ -43,6 +43,10 @@ export const photos = {
   snowHero: "/images/snow-removal/commercial-lot-loader.png",
   snowNight: "/images/snow-removal/hero-storm-plow.png",
   snowFleet: "/images/snow-removal/stock-loader-fleet-snow.jpg",
+  snowPush: "/images/snow-removal/stock-loader-pushing-snow.jpg",
+  snowLot: "/images/snow-removal/stock-skid-steer-snow.jpg",
+  snowYardNight: "/images/snow-removal/stock-excavator-snow.jpg",
+  snowRoad: "/images/snow-removal/rural-road-clearing.png",
   rediRockLogo: "/images/partners/redi-rock-logo.png",
   sarjeantLogo: "/images/partners/sarjeant-co-logo.png",
 } as const;

@@ -64,13 +64,10 @@ export default function HomePage() {
       {/* 2. Services */}
       <section className="sx-section">
         <div className="sx-wrap">
-          <div className="sx-head sx-head--split">
-            <h2 className="sx-h2">From the first dig to the final stone</h2>
-            <p className="sx-lede">
-              Design, excavation, stone and planting under one roof, so nothing is lost between trades.
-            </p>
-          </div>
-          <ServiceCards />
+          <ServiceCards
+            title="From the first dig to the final stone"
+            lede="Design, excavation, stone and planting under one roof, so nothing is lost between trades."
+          />
         </div>
       </section>
 

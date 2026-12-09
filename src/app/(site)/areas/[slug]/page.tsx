@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
 import { CtaBand } from "@/components/site/CtaBand";
-import { Kicker } from "@/components/site/Kicker";
+import { Overlap } from "@/components/site/Layers";
 import { PageHead } from "@/components/site/PageHead";
 import { JsonLdScript } from "@/components/seo/JsonLd";
 import { getAllAreaSlugs, getAreaBySlug } from "@/data/areas";
 import { media } from "@/data/media";
-import { serviceDisplayName, servicePitch } from "@/data/rebuild";
+import { photos, serviceCover, serviceDisplayName } from "@/data/rebuild";
 import { buildAreaJsonLd, buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -53,37 +52,38 @@ export default async function AreaPage({ params }: Props) {
           { name: area.name, href: `/areas/${area.slug}` },
         ]}
       />
+      {/* 2. Local knowledge over a project photo, then services offered here */}
       <section className="sx-section">
-        <div className="sx-wrap sx-split" style={{ alignItems: "start" }}>
-          <div>
-            <Kicker num="01">Local knowledge</Kicker>
+        <div className="sx-wrap">
+          <Overlap
+            image={serviceCover[area.relatedServices[0]]}
+            inset={serviceCover[area.relatedServices[1] ?? area.relatedServices[0]]}
+            side="left"
+            tone="forest"
+          >
             <h2 className="sx-h2">Building in {area.name}</h2>
-            {area.intro.slice(1).map((p) => (
+            {area.intro.slice(1, 2).map((p) => (
               <p key={p} className="sx-lede">{p}</p>
             ))}
-            <ul className="sx-checks">
+            <ul className="sx-biglist">
               {area.highlights.map((h) => (
-                <li key={h}>
-                  <Check size={20} aria-hidden />
-                  <span>{h}</span>
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </Overlap>
+          <div className="sx-afterlap">
+            <p className="sx-spread__label">What we build in {area.name}</p>
+            <ul className="sx-biglist sx-biglist--links sx-biglist--ink">
+              {area.relatedServices.map((s) => (
+                <li key={s}>
+                  <Link href={`/services/${s}`}>{serviceDisplayName[s]}</Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="sx-subs" style={{ gridTemplateColumns: "1fr" }}>
-            {area.relatedServices.map((s) => (
-              <Link key={s} href={`/services/${s}`} className="sx-sub" style={{ display: "block" }}>
-                <h3 className="sx-h3">{serviceDisplayName[s]}</h3>
-                <p className="sx-body" style={{ margin: "0.5rem 0 0.75rem" }}>{servicePitch[s]}</p>
-                <span className="sx-link">
-                  Learn more <ArrowRight size={16} aria-hidden />
-                </span>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
-      <CtaBand title={`Planning a project in ${area.name}?`} />
+      <CtaBand title={`Planning a project in ${area.name}?`} image={photos.beachArmour} imageAlt="Armour stone steps above a Georgian Bay beach" />
     </>
   );
 }

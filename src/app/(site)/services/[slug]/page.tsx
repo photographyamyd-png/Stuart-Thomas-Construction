@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { CtaBand } from "@/components/site/CtaBand";
-import { Faq } from "@/components/site/Faq";
-import { Kicker } from "@/components/site/Kicker";
+import { Collage, FaqSplit, Ledger, Overlap } from "@/components/site/Layers";
 import { PageHead } from "@/components/site/PageHead";
 import { JsonLdScript } from "@/components/seo/JsonLd";
 import { serviceCover, serviceDisplayName, serviceGallery, servicePitch } from "@/data/rebuild";
@@ -79,60 +76,49 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </PageHead>
 
-      {/* 2. Overview + what's included */}
+      {/* 2. Overview: text panel laid over the main photo */}
       <section className="sx-section">
-        <div className="sx-wrap sx-split">
-          <div>
-            <Kicker>Overview</Kicker>
+        <div className="sx-wrap">
+          <Overlap image={gallery[0]} side="left" tone="paper">
             <h2 className="sx-h2">
-              {service.statementHeadline.before} <span className="sx-paper-accent">{service.statementHeadline.accent}</span>
+              {service.statementHeadline.before} {service.statementHeadline.accent}
             </h2>
             <p className="sx-lede">{service.overview[0]}</p>
-            <ul className="sx-checks">
-              {service.subServices.map((s) => (
-                <li key={s.title}>
-                  <Check size={20} aria-hidden />
-                  <span>
-                    <strong>{s.title}.</strong> {s.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="sx-winter__media" style={{ minHeight: "30rem" }}>
-            <Image src={gallery[0].src} alt={gallery[0].alt} fill sizes="(min-width: 960px) 45vw, 90vw" />
+          </Overlap>
+          <div className="sx-afterlap">
+            <Ledger items={service.subServices.map((s) => ({ title: s.title, body: s.description }))} />
           </div>
         </div>
       </section>
 
-      {/* 3. Photo strip */}
-      <section className="sx-section sx-section--mist sx-section--rounded">
+      {/* 3. Work */}
+      <section className="sx-section sx-section--forest">
         <div className="sx-wrap">
-          <div className="sx-photostrip">
-            {[serviceCover[service.slug], ...gallery.slice(1)].map((g) => (
-              <div key={g.src}>
-                <Image src={g.src} alt={g.alt} fill sizes="(min-width: 700px) 33vw, 100vw" />
-              </div>
-            ))}
-          </div>
+          <Collage
+            images={[serviceCover[service.slug], gallery[1], gallery[2] ?? gallery[0]]}
+            note={
+              <>
+                <p className="sx-h2">Recent {name.toLowerCase()}</p>
+                <Link href="/projects" className="sx-link">
+                  See the full gallery
+                </Link>
+              </>
+            }
+          />
         </div>
       </section>
 
       {/* 4. FAQ */}
       {service.faqs.length ? (
-        <section className="sx-section">
-          <div className="sx-wrap sx-split" style={{ alignItems: "start" }}>
-            <div>
-              <Kicker>FAQ</Kicker>
-              <h2 className="sx-h2">Common questions</h2>
-            </div>
-            <Faq items={service.faqs} />
-          </div>
-        </section>
+        <FaqSplit image={gallery[1]} title="Common questions" items={service.faqs} />
       ) : null}
 
       {/* 5. Call to action */}
-      <CtaBand title={`Planning ${serviceDisplayName[service.slug].toLowerCase()}?`} />
+      <CtaBand
+        title={`Planning ${name.toLowerCase()}?`}
+        image={serviceCover[service.slug].src}
+        imageAlt={serviceCover[service.slug].alt}
+      />
     </>
   );
 }

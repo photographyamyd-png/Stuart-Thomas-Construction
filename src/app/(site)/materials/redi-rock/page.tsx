@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, FileText } from "lucide-react";
-import { Kicker } from "@/components/site/Kicker";
+import { Ledger, Overlap } from "@/components/site/Layers";
 import { PageHead } from "@/components/site/PageHead";
 import { JsonLdScript } from "@/components/seo/JsonLd";
 import { photos } from "@/data/rebuild";
@@ -35,7 +34,7 @@ export default function RediRockPage() {
       />
       <PageHead
         kicker="Redi-Rock installation"
-        title={<>Engineered walls, <span className="sx-accent">natural look</span></>}
+        title={"Engineered walls, natural look"}
         lede="When drawings call for modular retaining, we install Redi-Rock systems supplied by The Sarjeant Co., with the same site prep and drainage we bring to natural stone."
         image={photos.riverRockDrive}
         crumbs={[
@@ -43,96 +42,83 @@ export default function RediRockPage() {
           { name: "Redi-Rock", href: "/materials/redi-rock" },
         ]}
       />
+      {/* 2. Installer scope */}
       <section className="sx-section">
-        <div className="sx-wrap sx-split">
-          <div>
-            <Kicker>What we install</Kicker>
-            <h2 className="sx-h2">Installer scope</h2>
-            <ul className="sx-checks">
+        <div className="sx-wrap">
+          <Overlap
+            image={{ src: photos.gradedPad, alt: "Graded and compacted base prepared for a wall" }}
+            inset={{ src: photos.excavatorGravel, alt: "Excavator placing gravel base" }}
+            side="right"
+            tone="paper"
+          >
+            <h2 className="sx-h2">What we install</h2>
+            <ul className="sx-biglist sx-biglist--ink">
               {rediRockInstallerScope.map((s) => (
-                <li key={s}>
-                  <Check size={20} aria-hidden />
-                  <span>{s}</span>
-                </li>
+                <li key={s}>{s}</li>
               ))}
             </ul>
-          </div>
-          <div className="sx-partner" style={{ gridTemplateColumns: "1fr" }}>
-            <div className="sx-partner__logos">
-              <Image src={photos.rediRockLogo} alt="Redi-Rock" width={240} height={80} style={{ height: "3.5rem", width: "auto" }} />
-              <Image src={photos.sarjeantLogo} alt="The Sarjeant Co." width={240} height={80} style={{ height: "3rem", width: "auto" }} />
+            <div className="sx-logos">
+              <Image src={photos.rediRockLogo} alt="Redi-Rock" width={240} height={80} />
+              <Image src={photos.sarjeantLogo} alt="The Sarjeant Co." width={240} height={80} />
             </div>
-            <p className="sx-body">{rediRockAttribution.disclaimer}</p>
-            <p className="sx-body" style={{ fontSize: "0.9rem" }}>{rediRockAttribution.supplierNote}</p>
-          </div>
+            <p className="sx-body sx-panel__foot">{rediRockAttribution.disclaimer}</p>
+          </Overlap>
         </div>
       </section>
-      <section className="sx-section sx-section--mist sx-section--rounded">
+
+      {/* 3. Systems and comparison */}
+      <section className="sx-section sx-section--forest">
         <div className="sx-wrap">
-          <div className="sx-head">
-            <Kicker>Systems</Kicker>
-            <h2 className="sx-h2">Redi-Rock product lines</h2>
+          <h2 className="sx-h2" style={{ color: "#fff", maxWidth: "18ch" }}>Redi-Rock product lines</h2>
+          <div style={{ marginTop: "2.5rem" }}>
+            <Ledger cols={3} items={rediRockProductLines.map((p) => ({ title: p.title, body: p.description }))} />
           </div>
-          <div className="sx-subs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            {rediRockProductLines.map((p) => (
-              <div key={p.title} className="sx-sub">
-                <h3 className="sx-h3">{p.title}</h3>
-                <p className="sx-body" style={{ marginTop: "0.5rem" }}>{p.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="sx-head" style={{ marginTop: "3.5rem" }}>
-            <Kicker>Compare</Kicker>
-            <h2 className="sx-h2">Armour stone or Redi-Rock?</h2>
-          </div>
-          <div className="sx-subs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
-            {compare.map((c) => (
-              <div key={c.title} className="sx-sub">
-                <p className="sx-kicker" style={{ marginBottom: "0.75rem" }}>{c.eyebrow}</p>
-                <h3 className="sx-h3">{c.title}</h3>
-                <p className="sx-body" style={{ margin: "0.4rem 0 1rem", fontWeight: 600 }}>{c.tagline}</p>
-                <ul className="sx-checks" style={{ marginTop: 0 }}>
-                  {c.items.map((i) => (
-                    <li key={i}>
-                      <Check size={18} aria-hidden />
-                      <span>{i}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div className="sx-versus">
+            {compare.map((c, i) => (
+              <div key={c.title} className={`sx-versus__col${i === 0 ? " sx-on-dark" : ""}`}>
+                {i === 0 ? (
+                  <Image src={photos.boulderWall} alt="Natural armour stone wall beside a deck" fill sizes="(min-width: 900px) 50vw, 100vw" className="sx-versus__img" />
+                ) : null}
+                <div className="sx-versus__body">
+                  <p className="sx-versus__eyebrow">{c.eyebrow}</p>
+                  <h3 className="sx-h2">{c.title}</h3>
+                  <p className="sx-body" style={{ margin: "0.5rem 0 1.25rem", fontWeight: 600 }}>{c.tagline}</p>
+                  <ul className="sx-ticks">
+                    {c.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section id="resources" className="sx-section" style={{ paddingTop: 0 }}>
-        <div className="sx-wrap">
-          <div className="sx-head">
-            <Kicker>Resources</Kicker>
+
+      {/* 4. Resources */}
+      <section id="resources" className="sx-section">
+        <div className="sx-wrap sx-docs">
+          <div>
             <h2 className="sx-h2">Brochures</h2>
-            <p className="sx-body">{rediRockAttribution.brochureLabel}</p>
-          </div>
-          <div className="sx-subs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            {rediRockBrochures.map((b) => (
-              <a key={b.href} href={b.href} className="sx-sub" style={{ display: "block" }} target="_blank" rel="noopener">
-                <span className="sx-sub__icon"><FileText size={20} aria-hidden /></span>
-                <h3 className="sx-h3">{b.shortLabel}</h3>
-                <p className="sx-body" style={{ margin: "0.5rem 0 0.75rem" }}>{b.description}</p>
-                <span className="sx-link">Download PDF</span>
+            <p className="sx-lede">{rediRockAttribution.brochureLabel}</p>
+            <div className="sx-btn-row">
+              <Link href="/contact#quote" className="sx-btn sx-btn--green">Book a site visit</Link>
+              <a href={rediRockLinks.product} target="_blank" rel="noopener" className="sx-btn sx-btn--outline">
+                Redi-Rock website
               </a>
+            </div>
+          </div>
+          <ul className="sx-docs__list">
+            {rediRockBrochures.map((b) => (
+              <li key={b.href}>
+                <a href={b.href} target="_blank" rel="noopener">
+                  <strong>{b.shortLabel}</strong>
+                  <span>{b.description}</span>
+                  <em>Download PDF</em>
+                </a>
+              </li>
             ))}
-          </div>
-          <p className="sx-body" style={{ marginTop: "2rem" }}>
-            <a href={rediRockLinks.product} target="_blank" rel="noopener" className="sx-link">
-              Redi-Rock website <ArrowRight size={16} aria-hidden />
-            </a>{" "}
-            &nbsp;{" "}
-            <Link href="/services/armour-stone" className="sx-link">
-              Natural armour stone <ArrowRight size={16} aria-hidden />
-            </Link>
-          </p>
-          <div className="sx-btn-row">
-            <Link href="/contact#quote" className="sx-btn sx-btn--green">Book a site visit</Link>
-          </div>
+          </ul>
         </div>
       </section>
     </>

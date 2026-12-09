@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { services } from "@/data/services";
 import { serviceCover, serviceDisplayName, servicePitch } from "@/data/rebuild";
 
@@ -11,11 +11,17 @@ import { serviceCover, serviceDisplayName, servicePitch } from "@/data/rebuild";
  * the display serif. Hovering or focusing a service swaps the photo.
  * On phones each service shows its own full-width photo instead.
  */
-export function ServiceCards() {
+export function ServiceCards({ title, lede }: { title?: ReactNode; lede?: ReactNode }) {
   const [active, setActive] = useState(0);
   return (
     <div className="sx-index">
-      <div className="sx-index__media" aria-hidden>
+      {title ? (
+        <div className="sx-index__mhead">
+          <h2 className="sx-h2">{title}</h2>
+          {lede ? <p className="sx-lede">{lede}</p> : null}
+        </div>
+      ) : null}
+      <div className="sx-index__media sx-on-dark">
         {services.map((s, i) => (
           <Image
             key={s.slug}
@@ -26,6 +32,12 @@ export function ServiceCards() {
             className={i === active ? "is-active" : undefined}
           />
         ))}
+        {title ? (
+          <div className="sx-index__overlay" aria-hidden>
+            <p className="sx-h2">{title}</p>
+            {lede ? <p className="sx-lede">{lede}</p> : null}
+          </div>
+        ) : null}
       </div>
       <ul className="sx-index__list">
         {services.map((s, i) => (
