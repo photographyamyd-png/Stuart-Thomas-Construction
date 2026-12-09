@@ -4,6 +4,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## 2027 rebuild (branch only, pending client approval)
+
+Public pages now live in `src/app/(site)/` with UI in `src/components/site/` and styles in `src/styles/site.css` (all classes `sx-*`, scoped under `.sx`). Curated photos/copy: `src/data/rebuild.ts`; snow town landing pages: `src/data/snow-towns.ts`. The Hybrid F notes below apply only to the remaining private preview routes in `(marketing)` and `(preview)`.
+
 ## Production UI (Hybrid F Enterprise Authority)
 
 All marketing UI lives in `src/components/stc/enterprise/`. See `docs/ARCHITECTURE.md`.

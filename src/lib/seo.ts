@@ -139,6 +139,9 @@ export function buildLocalBusinessJsonLd() {
       { "@type": "AdministrativeArea", name: "Collingwood" },
       { "@type": "Place", name: "South Georgian Bay" },
       { "@type": "Place", name: "Perkinsfield" },
+      { "@type": "City", name: "Midland" },
+      { "@type": "City", name: "Penetanguishene" },
+      { "@type": "AdministrativeArea", name: "Tay Township" },
     ],
     knowsAbout: [
       "Tiny Township construction",
