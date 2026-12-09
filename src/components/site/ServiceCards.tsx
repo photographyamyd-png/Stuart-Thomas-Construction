@@ -1,25 +1,50 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { services } from "@/data/services";
 import { serviceCover, serviceDisplayName, servicePitch } from "@/data/rebuild";
 
+/**
+ * Editorial service index: one large photo beside a list of services set in
+ * the display serif. Hovering or focusing a service swaps the photo.
+ * On phones each service shows its own full-width photo instead.
+ */
 export function ServiceCards() {
+  const [active, setActive] = useState(0);
   return (
-    <div className="sx-services">
-      {services.map((s, i) => (
-        <Link key={s.slug} href={`/services/${s.slug}`} className="sx-svc">
-          <Image src={serviceCover[s.slug].src} alt={serviceCover[s.slug].alt} fill sizes="(min-width: 1080px) 50vw, 100vw" />
-          <span className="sx-svc__num">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="sx-svc__title">
-            {serviceDisplayName[s.slug]}
-          </h3>
-          <p>{servicePitch[s.slug]}</p>
-          <span className="sx-svc__more">
-            Explore <ArrowRight size={16} aria-hidden />
-          </span>
-        </Link>
-      ))}
+    <div className="sx-index">
+      <div className="sx-index__media" aria-hidden>
+        {services.map((s, i) => (
+          <Image
+            key={s.slug}
+            src={serviceCover[s.slug].src}
+            alt=""
+            fill
+            sizes="(min-width: 1000px) 50vw, 1px"
+            className={i === active ? "is-active" : undefined}
+          />
+        ))}
+      </div>
+      <ul className="sx-index__list">
+        {services.map((s, i) => (
+          <li key={s.slug}>
+            <Link
+              href={`/services/${s.slug}`}
+              className="sx-index__row"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+            >
+              <span className="sx-index__thumb">
+                <Image src={serviceCover[s.slug].src} alt={serviceCover[s.slug].alt} fill sizes="(max-width: 999px) 100vw, 1px" />
+              </span>
+              <span className="sx-index__name">{serviceDisplayName[s.slug]}</span>
+              <span className="sx-index__pitch">{servicePitch[s.slug]}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

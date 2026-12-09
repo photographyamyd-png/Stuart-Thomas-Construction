@@ -49,7 +49,7 @@ export function Gallery() {
       <div className="sx-gallery">
         {items.map((p, i) => (
           <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`View larger: ${p.title}`}>
-            <Image src={p.src} alt={p.title} width={1200} height={p.tall ? 1500 : 800} sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" style={{ objectFit: "cover", aspectRatio: p.tall ? "4 / 5" : "3 / 2" }} />
+            <Image src={p.src} alt={p.title} fill sizes="(min-width: 900px) 66vw, 100vw" />
           </button>
         ))}
       </div>
