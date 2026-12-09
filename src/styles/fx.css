@@ -440,3 +440,57 @@ html.lenis, html.lenis body { height: auto; }
 .fx-town__name { font-family: var(--font-bodoni), serif; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1; }
 .fx-town__text { color: var(--fx-mute); line-height: 1.7; }
 .fx-winter .fx-card__more { color: var(--fx-ice); }
+
+/* ---------- Round 4: type discipline + light/dark rhythm ----------
+ * Bodoni (and its word reveal) is for headings only. Paragraphs, facts,
+ * FAQ questions, links and numerals use Jakarta.
+ * .fx-light is a warm stone section that breaks up the dark runs.
+ */
+.fx-statement__text {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; letter-spacing: 0;
+  max-width: 44rem; margin-top: 1.75rem; color: var(--fx-mute);
+}
+.fx-statement__grid .fx-h2 { max-width: 18ch; }
+.fx-facts dd, .fx .sx-faq summary, .fx-dark .sx-faq summary, .fx-arealinks a, .fx-townbar span,
+.fx-related__name, .fx-craft__list span, .fx-card__num, .fx-phone, .fx-communities li {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+.fx-facts dd { font-size: 1.05rem; font-weight: 500; line-height: 1.4; }
+.fx .sx-faq summary, .fx-dark .sx-faq summary { font-size: clamp(1.02rem, 1.3vw, 1.15rem); font-weight: 600; padding: 1.4rem 0; }
+.fx-arealinks a { font-size: 1.05rem; font-weight: 500; }
+.fx-townbar span { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; }
+.fx-related__name { font-size: 1.15rem; font-weight: 600; }
+.fx-craft__list span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; padding-top: 0.7rem; }
+.fx-phone { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
+
+.fx .fx-light, .fx-winter .fx-light {
+  --fx-night: #ffffff;
+  --fx-spruce: #f1f0ec;
+  --fx-bone: #0b1610;
+  --fx-mute: rgba(11, 22, 16, 0.72);
+  --fx-line: rgba(11, 22, 16, 0.16);
+  --fx-brass: #8a6a1c;
+  --fx-brass-2: #6e5414;
+  background: var(--fx-night);
+  color: var(--fx-bone);
+}
+.fx-winter .fx-light { --fx-night: #ffffff; --fx-spruce: #eef3f5; --fx-ice: #2b5a6e; }
+.fx-light .fx-uses li { background: #f4f3ef; border-color: transparent; }
+.fx-light .sx-faq details[open] .sx-faq__icon { color: #fff; }
+.fx-light .fx-town:hover { background: #eef3f5; }
+.fx-light .fx-statement__b { outline-color: var(--fx-night); }
+
+/* Full-width photo break with an offset panel */
+.fx-break { position: relative; overflow: hidden; min-height: 92vh; display: flex; align-items: flex-end; }
+.fx-break__bg { position: absolute; inset: -14% 0; margin: 0; }
+.fx-break__bg img { object-fit: cover; }
+.fx-break::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 22, 16, 0.55), rgba(11, 22, 16, 0) 55%); pointer-events: none; }
+.fx-break__inner { position: relative; z-index: 2; padding-bottom: clamp(2rem, 6vw, 5rem); }
+.fx-break__panel { background: var(--fx-night); max-width: 34rem; padding: clamp(1.75rem, 3.5vw, 3rem); border-left: 3px solid var(--fx-brass); }
+.fx-break__line { margin: 0 0 1.75rem; font-family: var(--font-bodoni), Georgia, serif; font-size: clamp(1.7rem, 2.8vw, 2.6rem); line-height: 1.12; letter-spacing: -0.015em; }
+@media (min-width: 900px) { .fx-break__inner { display: flex; justify-content: flex-end; } }
+
+/* White sections get extra air so the white reads as deliberate space. */
+.fx-sec.fx-light { padding-block: clamp(6rem, 13vw, 12rem); }
+.fx-light + .fx-light { border-top: 1px solid rgba(11, 22, 16, 0.1); }

@@ -6,7 +6,11 @@ import type { ServiceSlug } from "./services";
  * awards or project details we have not confirmed with Stuart.
  */
 export type ServiceDeep = {
+  /** Heading above the statement. */
+  title?: string;
   statement: string;
+  /** One line set large over the full-width photo break. */
+  pull?: string;
   /** Extra detail shown under each sub-service, matched by index. */
   subDetail?: string[];
   craft?: { title: string; body: string }[];
@@ -15,6 +19,8 @@ export type ServiceDeep = {
 
 export const serviceDeep: Partial<Record<ServiceSlug, ServiceDeep>> = {
   "armour-stone": {
+    title: "The backbone of a Georgian Bay property",
+    pull: "Done well, armour stone looks like it was always part of the land.",
     statement:
       "Armour stone is the backbone of a Georgian Bay property. Massive, quarried blocks set by machine and finished by eye, it holds a slope, stops a shoreline from washing away and turns a grade change into terraces you can live on. Done well, it looks like it was always part of the land.",
     subDetail: [

@@ -123,14 +123,17 @@ export default function HomePage() {
       </div>
 
       {/* 3. Statement */}
-      <section className="fx-sec fx-statement">
+      <section className="fx-sec fx-statement fx-light">
         <div className="fx-wrap fx-statement__grid">
-          <p className="fx-label">The studio</p>
-          <p className="fx-statement__text" data-fx="fill">
+          <p className="fx-label fx-label--brass">The studio</p>
+          <div>
+            <h2 className="fx-h2" data-fx="lines">Not a lawn crew. A studio for the water&apos;s edge.</h2>
+            <p className="fx-statement__text">
             We are not a lawn crew. We design and build the places where Georgian Bay properties are lived in: armour
             stone shorelines that hold through ice and storm, stairs that carry you down to the water, and gardens
             composed over a full season until they look as if they were always there.
-          </p>
+            </p>
+          </div>
           <dl className="fx-facts">
             <div data-fx="rise">
               <dt>Founded</dt>
@@ -242,7 +245,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Work wall with parallax columns */}
-      <section className="fx-sec fx-wall">
+      <section className="fx-sec fx-wall fx-light">
         <div className="fx-wrap">
           <div className="fx-head fx-head--split">
             <h2 className="fx-h2" data-fx="lines">
@@ -288,7 +291,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Questions */}
-      <section className="fx-sec fx-faqband">
+      <section className="fx-sec fx-faqband fx-light">
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--brass">Questions</p>

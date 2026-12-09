@@ -105,12 +105,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 2. Statement + what we stand for */}
-      <section className="fx-sec fx-statement">
+      <section className="fx-sec fx-statement fx-light">
         <div className="fx-wrap fx-statement__grid">
-          <p className="fx-label">Why it matters</p>
-          <p className="fx-statement__text" data-fx="fill">
-            {statement}
-          </p>
+          <p className="fx-label fx-label--brass">Why it matters</p>
+          <div>
+            <h2 className="fx-h2" data-fx="lines">{deep?.title ?? `Why ${name.toLowerCase()} is worth doing right`}</h2>
+            <p className="fx-statement__text">{statement}</p>
+          </div>
           <dl className="fx-facts">
             {service.benefits.slice(0, 4).map((b, i) => (
               <div key={b} data-fx="rise" data-delay={String(i * 0.08)}>
@@ -150,9 +151,22 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {/* Image break */}
+      <section className="fx-break" aria-label="Project photograph">
+        <figure className="fx-break__bg" data-fx="parallax" data-speed="12">
+          <Image src={pool[Math.min(4, pool.length - 1)].src} alt={pool[Math.min(4, pool.length - 1)].alt} fill sizes="100vw" />
+        </figure>
+        <div className="fx-wrap fx-break__inner">
+          <div className="fx-break__panel" data-fx="rise">
+            <p className="fx-break__line">{deep?.pull ?? service.shortDescription}</p>
+            <Link href="/projects" className="fx-btn fx-btn--line">See the project gallery</Link>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Craft */}
       {deep?.craft ? (
-        <section className="fx-sec fx-craft">
+        <section className="fx-sec fx-craft fx-light">
           <div className="fx-wrap fx-craft__grid">
             <div className="fx-craft__head">
               <p className="fx-label fx-label--brass">The craft</p>
@@ -218,7 +232,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 7. FAQ + areas */}
-      <section className="fx-sec fx-faqband">
+      <section className="fx-sec fx-faqband fx-light">
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--brass">Questions</p>

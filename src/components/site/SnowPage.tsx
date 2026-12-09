@@ -106,14 +106,17 @@ export function SnowPage({ town }: { town?: SnowTown }) {
       </section>
 
       {/* 2. Statement */}
-      <section className="fx-sec fx-statement">
+      <section className="fx-sec fx-statement fx-light">
         <div className="fx-wrap fx-statement__grid">
-          <p className="fx-label">{town ? `${town.name}, Ontario` : "Why businesses call us"}</p>
-          <p className="fx-statement__text" data-fx="fill">
+          <p className="fx-label fx-label--ice">{town ? `${town.name}, Ontario` : "Why businesses call us"}</p>
+          <div>
+            <h2 className="fx-h2" data-fx="lines">{town ? `Your ${town.name} lot, open by morning` : "Your lot, open by morning"}</h2>
+            <p className="fx-statement__text">
             {town
               ? town.local
               : "When a storm comes off Georgian Bay overnight, your lot still has to open in the morning. We bring loaders and plow equipment sized for factory yards, plazas and truck courts, and we only do commercial work, so our crews are never tied up on driveways when you need them."}
-          </p>
+            </p>
+          </div>
           <dl className="fx-facts">
             <div data-fx="rise">
               <dt>Response</dt>
@@ -198,7 +201,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
 
       {/* 6. Towns (main page) */}
       {!town ? (
-        <section className="fx-sec fx-towns2">
+        <section className="fx-sec fx-towns2 fx-light">
           <div className="fx-wrap">
             <div className="fx-head">
               <p className="fx-label fx-label--ice">Service area</p>
@@ -218,7 +221,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
       ) : null}
 
       {/* 7. FAQ */}
-      <section className="fx-sec fx-faqband">
+      <section className="fx-sec fx-faqband fx-light">
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--ice">Questions</p>
