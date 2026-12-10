@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Open_Sans, Oswald, Poppins } from "next/font/google";
+import { Bodoni_Moda, Open_Sans, Oswald, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { rootMetadata } from "@/lib/seo";
@@ -21,6 +21,17 @@ const oswald = Oswald({
   weight: ["500", "600"],
 });
 
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = rootMetadata();
 
 export default function RootLayout({
@@ -31,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-CA"
-      className={`${poppins.variable} ${openSans.variable} ${oswald.variable} h-full`}
+      className={`${poppins.variable} ${openSans.variable} ${oswald.variable} ${jakarta.variable} ${bodoni.variable} h-full`}
     >
       <body className="min-h-full bg-stc-white font-body text-stc-black">
         <JsonLd />

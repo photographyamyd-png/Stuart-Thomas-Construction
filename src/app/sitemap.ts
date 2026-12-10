@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 import { getAllAreaSlugs } from "@/data/areas";
 import { getAllServiceSlugs } from "@/data/services";
+import { snowTowns } from "@/data/snow-towns";
 
 const base = site.url.replace(/\/$/, "");
 
@@ -40,6 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.75,
+    });
+  }
+
+  for (const town of snowTowns) {
+    entries.push({
+      url: `${base}/services/commercial-snow-removal/${town.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
     });
   }
 

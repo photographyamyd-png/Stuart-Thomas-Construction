@@ -9,6 +9,8 @@
 @import "../styles/wireframe-layouts.css";
 @import "../styles/landing-layouts.css";
 @import "../styles/landing-appeal.css";
+@import "../styles/site.css";
+@import "../styles/fx.css";
 
 @custom-variant dark (&:is(.dark *));
 
