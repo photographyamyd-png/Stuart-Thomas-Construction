@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 type Step = { title: string; body: string; image: string; alt: string; label?: string };
 
 /**
- * A numbered sequence read on the right while the photo on the left stays
- * pinned and changes to match the step in view.
+ * Layered sequence: a full-screen photo stays pinned behind, washed in colour,
+ * with a giant outlined step number, while glass step panels scroll over it.
  */
 export function StickySteps({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState(0);
@@ -30,8 +30,10 @@ export function StickySteps({ steps }: { steps: Step[] }) {
     <div className="fx-steps">
       <div className="fx-steps__media" aria-hidden>
         {steps.map((s, i) => (
-          <Image key={s.title} src={s.image} alt="" fill sizes="(min-width: 900px) 45vw, 100vw" className={i === active ? "is-active" : undefined} />
+          <Image key={s.title} src={s.image} alt="" fill sizes="100vw" className={i === active ? "is-active" : undefined} />
         ))}
+        <span className="fx-steps__wash" />
+        <span className="fx-steps__big">{String(active + 1).padStart(2, "0")}</span>
         <span className="fx-steps__count">
           {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
         </span>

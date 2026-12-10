@@ -123,17 +123,27 @@ export default function HomePage() {
       </div>
 
       {/* 3. Statement */}
-      <section className="fx-sec fx-statement fx-light">
-        <div className="fx-wrap fx-statement__grid">
-          <p className="fx-label fx-label--brass">The studio</p>
-          <div>
+      <section className="fx-sec fx-statement fx-light fx-has-ghost">
+        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="30">Georgian Bay</span>
+        <div className="fx-wrap fx-comp">
+          <span className="fx-comp__plane" aria-hidden />
+          <figure className="fx-img fx-comp__main" data-fx="reveal">
+            <Image src={photos.beachArmour} alt="Armour stone terrace above a Georgian Bay beach" fill sizes="(min-width: 900px) 65vw, 100vw" />
+          </figure>
+          <figure className="fx-img fx-comp__small" data-fx="parallax" data-speed="16">
+            <Image src={photos.mossBoulders} alt="Moss-covered boulders in a planted garden" fill sizes="(min-width: 900px) 25vw, 45vw" />
+          </figure>
+          <div className="fx-comp__card">
+            <p className="fx-label fx-label--brass">The studio</p>
             <h2 className="fx-h2" data-fx="lines">Not a lawn crew. A studio for the water&apos;s edge.</h2>
             <p className="fx-statement__text">
-            We are not a lawn crew. We design and build the places where Georgian Bay properties are lived in: armour
-            stone shorelines that hold through ice and storm, stairs that carry you down to the water, and gardens
-            composed over a full season until they look as if they were always there.
+              We design and build the places where Georgian Bay properties are lived in: armour stone shorelines that
+              hold through ice and storm, stairs that carry you down to the water, and gardens composed over a full
+              season until they look as if they were always there.
             </p>
           </div>
+        </div>
+        <div className="fx-wrap">
           <dl className="fx-facts">
             <div data-fx="rise">
               <dt>Founded</dt>
@@ -153,14 +163,6 @@ export default function HomePage() {
             </div>
           </dl>
         </div>
-        <div className="fx-wrap fx-statement__imgs">
-          <figure className="fx-img fx-statement__a" data-fx="reveal">
-            <Image src={photos.beachArmour} alt="Armour stone terrace above a Georgian Bay beach" fill sizes="(min-width: 900px) 60vw, 100vw" />
-          </figure>
-          <figure className="fx-img fx-statement__b" data-fx="parallax" data-speed="14">
-            <Image src={photos.mossBoulders} alt="Moss-covered boulders in a planted garden" fill sizes="(min-width: 900px) 30vw, 60vw" />
-          </figure>
-        </div>
       </section>
 
       {/* 4. Services: pinned horizontal scroller */}
@@ -175,7 +177,7 @@ export default function HomePage() {
             </p>
           </div>
           {services.map((s, i) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="fx-card">
+            <Link key={s.slug} href={`/services/${s.slug}`} className="fx-card" data-tilt>
               <Image src={serviceCover[s.slug].src} alt={serviceCover[s.slug].alt} fill sizes="(min-width: 900px) 34vw, 85vw" />
               <span className="fx-card__num">{String(i + 1).padStart(2, "0")}</span>
               <span className="fx-card__body">
@@ -245,7 +247,8 @@ export default function HomePage() {
       </section>
 
       {/* 7. Work wall with parallax columns */}
-      <section className="fx-sec fx-wall fx-light">
+      <section className="fx-sec fx-wall fx-light fx-has-ghost">
+        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="30">Stonework</span>
         <div className="fx-wrap">
           <div className="fx-head fx-head--split">
             <h2 className="fx-h2" data-fx="lines">
@@ -274,7 +277,8 @@ export default function HomePage() {
       </section>
 
       {/* 8. Where we work */}
-      <section className="fx-sec fx-places">
+      <section className="fx-sec fx-places fx-has-ghost">
+        <span className="fx-ghost" aria-hidden data-fx="parallax" data-speed="24">North Simcoe</span>
         <div className="fx-wrap">
           <div className="fx-head fx-head--split">
             <div>
@@ -291,7 +295,8 @@ export default function HomePage() {
       </section>
 
       {/* 9. Questions */}
-      <section className="fx-sec fx-faqband fx-light">
+      <section className="fx-sec fx-faqband fx-light fx-has-ghost">
+        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="24">Answers</span>
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--brass">Questions</p>
