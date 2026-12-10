@@ -105,23 +105,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 2. Statement + what we stand for */}
-      <section className="fx-sec fx-statement fx-light fx-has-ghost">
-        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="30">Stone</span>
-        <div className="fx-wrap fx-comp">
-          <span className="fx-comp__plane" aria-hidden />
-          <figure className="fx-img fx-comp__main" data-fx="reveal">
-            <Image src={pool[2 % pool.length].src} alt={pool[2 % pool.length].alt} fill sizes="(min-width: 900px) 65vw, 100vw" />
-          </figure>
-          <figure className="fx-img fx-comp__small" data-fx="parallax" data-speed="16">
-            <Image src={pool[3 % pool.length].src} alt={pool[3 % pool.length].alt} fill sizes="(min-width: 900px) 25vw, 45vw" />
-          </figure>
-          <div className="fx-comp__card">
-            <p className="fx-label fx-label--brass">Why it matters</p>
+      <section className="fx-sec fx-statement fx-light">
+        <div className="fx-wrap fx-statement__grid">
+          <p className="fx-label fx-label--brass">Why it matters</p>
+          <div>
             <h2 className="fx-h2" data-fx="lines">{deep?.title ?? `Why ${name.toLowerCase()} is worth doing right`}</h2>
             <p className="fx-statement__text">{statement}</p>
           </div>
-        </div>
-        <div className="fx-wrap">
           <dl className="fx-facts">
             {service.benefits.slice(0, 4).map((b, i) => (
               <div key={b} data-fx="rise" data-delay={String(i * 0.08)}>
@@ -135,7 +125,6 @@ export default async function ServicePage({ params }: Props) {
 
       {/* 3. What we build: alternating image rows */}
       <section className="fx-sec fx-rows">
-        <span className="fx-ghost" aria-hidden data-fx="parallax" data-speed="40">{name}</span>
         <div className="fx-wrap">
           <div className="fx-head">
             <p className="fx-label fx-label--brass">What we build</p>
@@ -143,21 +132,15 @@ export default async function ServicePage({ params }: Props) {
               {service.statementHeadline.before} {service.statementHeadline.accent}
             </h2>
           </div>
-          <div className="fx-stack" data-fx="stack">
           {service.subServices.map((s, i) => {
             const img = pool[(i + 1) % pool.length];
-            const inset = pool[(i + 4) % pool.length];
             return (
-              <article key={s.title} className={`fx-row fx-layer${i % 2 ? " fx-row--flip" : ""}`} data-fx-card>
-                <figure className="fx-img fx-row__img">
-                  <Image src={img.src} alt={img.alt} fill sizes="100vw" />
+              <article key={s.title} className={`fx-row${i % 2 ? " fx-row--flip" : ""}`}>
+                <figure className="fx-img fx-row__img" data-fx="reveal">
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 900px) 55vw, 100vw" />
                 </figure>
-                <span className="fx-row__wash" aria-hidden />
-                <span className="fx-row__num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <figure className="fx-img fx-row__inset" aria-hidden>
-                  <Image src={inset.src} alt="" fill sizes="20vw" />
-                </figure>
-                <div className="fx-row__text">
+                <div className="fx-row__text" data-fx="rise">
+                  <span className="fx-row__num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{s.title}</h3>
                   <p className="fx-body fx-body--lg">{s.description}</p>
                   {deep?.subDetail?.[i] ? <p className="fx-body">{deep.subDetail[i]}</p> : null}
@@ -165,7 +148,6 @@ export default async function ServicePage({ params }: Props) {
               </article>
             );
           })}
-          </div>
         </div>
       </section>
 
@@ -184,16 +166,9 @@ export default async function ServicePage({ params }: Props) {
 
       {/* 4. Craft */}
       {deep?.craft ? (
-        <section className="fx-sec fx-craft fx-light fx-has-ghost">
-          <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="24">Craft</span>
+        <section className="fx-sec fx-craft fx-light">
           <div className="fx-wrap fx-craft__grid">
             <div className="fx-craft__head">
-              <div className="fx-craft__media" aria-hidden>
-                <span className="fx-comp__plane" />
-                <figure className="fx-img fx-craft__img" data-fx="parallax" data-speed="8">
-                  <Image src={pool[5 % pool.length].src} alt="" fill sizes="(min-width: 900px) 35vw, 100vw" />
-                </figure>
-              </div>
               <p className="fx-label fx-label--brass">The craft</p>
               <h2 className="fx-h2">What goes into a wall that lasts</h2>
               {deep.uses ? (
@@ -257,8 +232,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 7. FAQ + areas */}
-      <section className="fx-sec fx-faqband fx-light fx-has-ghost">
-        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="24">Answers</span>
+      <section className="fx-sec fx-faqband fx-light">
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--brass">Questions</p>
@@ -277,13 +251,12 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 8. Related + close */}
-      <section className="fx-sec fx-related fx-has-ghost">
-        <span className="fx-ghost" aria-hidden data-fx="parallax" data-speed="24">Together</span>
+      <section className="fx-sec fx-related">
         <div className="fx-wrap">
           <p className="fx-label fx-label--brass">Often built together</p>
           <div className="fx-related__grid">
             {service.relatedSlugs.map((r) => (
-              <Link key={r} href={`/services/${r}`} className="fx-related__card" data-tilt>
+              <Link key={r} href={`/services/${r}`} className="fx-related__card">
                 <span className="fx-img">
                   <Image src={serviceCover[r].src} alt={serviceCover[r].alt} fill sizes="(min-width: 900px) 30vw, 100vw" />
                 </span>

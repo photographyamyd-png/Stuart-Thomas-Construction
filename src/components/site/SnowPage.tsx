@@ -106,18 +106,10 @@ export function SnowPage({ town }: { town?: SnowTown }) {
       </section>
 
       {/* 2. Statement */}
-      <section className="fx-sec fx-statement fx-light fx-has-ghost">
-        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="30">Winter</span>
-        <div className="fx-wrap fx-comp">
-          <span className="fx-comp__plane" aria-hidden />
-          <figure className="fx-img fx-comp__main" data-fx="reveal">
-            <Image src={photos.snowLot} alt="Skid steer clearing a snow-covered commercial lot" fill sizes="(min-width: 900px) 65vw, 100vw" />
-          </figure>
-          <figure className="fx-img fx-comp__small" data-fx="parallax" data-speed="16">
-            <Image src={photos.snowYardNight} alt="Excavator moving snow in an industrial yard" fill sizes="(min-width: 900px) 25vw, 45vw" />
-          </figure>
-          <div className="fx-comp__card">
-            <p className="fx-label fx-label--ice">{town ? `${town.name}, Ontario` : "Why businesses call us"}</p>
+      <section className="fx-sec fx-statement fx-light">
+        <div className="fx-wrap fx-statement__grid">
+          <p className="fx-label fx-label--ice">{town ? `${town.name}, Ontario` : "Why businesses call us"}</p>
+          <div>
             <h2 className="fx-h2" data-fx="lines">{town ? `Your ${town.name} lot, open by morning` : "Your lot, open by morning"}</h2>
             <p className="fx-statement__text">
             {town
@@ -125,8 +117,6 @@ export function SnowPage({ town }: { town?: SnowTown }) {
               : "When a storm comes off Georgian Bay overnight, your lot still has to open in the morning. We bring loaders and plow equipment sized for factory yards, plazas and truck courts, and we only do commercial work, so our crews are never tied up on driveways when you need them."}
             </p>
           </div>
-        </div>
-        <div className="fx-wrap fx-statement__after">
           <dl className="fx-facts">
             <div data-fx="rise">
               <dt>Response</dt>
@@ -167,7 +157,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
             <p className="fx-body">One contract, one crew, one number to call. Swipe or scroll through the services.</p>
           </div>
           {service.subServices.map((s, i) => (
-            <div key={s.title} className="fx-card fx-card--static" data-tilt>
+            <div key={s.title} className="fx-card fx-card--static">
               <Image src={serviceImages[i % serviceImages.length]} alt="" fill sizes="(min-width: 900px) 34vw, 85vw" />
               <span className="fx-card__num">{String(i + 1).padStart(2, "0")}</span>
               <span className="fx-card__body">
@@ -193,8 +183,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
       </section>
 
       {/* 5. Who we serve */}
-      <section className="fx-sec fx-places fx-has-ghost">
-        <span className="fx-ghost" aria-hidden data-fx="parallax" data-speed="24">Commercial</span>
+      <section className="fx-sec fx-places">
         <div className="fx-wrap">
           <div className="fx-head fx-head--split">
             <div>
@@ -212,8 +201,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
 
       {/* 6. Towns (main page) */}
       {!town ? (
-        <section className="fx-sec fx-towns2 fx-light fx-has-ghost">
-        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="24">Four towns</span>
+        <section className="fx-sec fx-towns2 fx-light">
           <div className="fx-wrap">
             <div className="fx-head">
               <p className="fx-label fx-label--ice">Service area</p>
@@ -221,7 +209,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
             </div>
             <div className="fx-towns2__grid">
               {snowTowns.map((t, i) => (
-                <Link key={t.slug} href={`${base}/${t.slug}`} className="fx-town" data-tilt data-fx="rise" data-delay={String(i * 0.08)}>
+                <Link key={t.slug} href={`${base}/${t.slug}`} className="fx-town" data-fx="rise" data-delay={String(i * 0.08)}>
                   <span className="fx-town__name">{t.name}</span>
                   <span className="fx-town__text">{t.intro}</span>
                   <span className="fx-card__more">Snow removal in {t.name}</span>
@@ -233,8 +221,7 @@ export function SnowPage({ town }: { town?: SnowTown }) {
       ) : null}
 
       {/* 7. FAQ */}
-      <section className="fx-sec fx-faqband fx-light fx-has-ghost">
-        <span className="fx-ghost fx-ghost--light" aria-hidden data-fx="parallax" data-speed="24">Answers</span>
+      <section className="fx-sec fx-faqband fx-light">
         <div className="fx-wrap fx-faqband__grid">
           <div>
             <p className="fx-label fx-label--ice">Questions</p>

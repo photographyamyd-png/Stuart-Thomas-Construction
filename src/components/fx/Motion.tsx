@@ -99,7 +99,7 @@ export function Motion() {
         gsap.fromTo(
           el,
           { clipPath: "inset(18% 12% 18% 12%)" },
-          { clipPath: "inset(-12% -12% -12% -12%)", ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%", end: "top 35%", scrub: 0.6 } },
+          { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%", end: "top 35%", scrub: 0.6 } },
         );
         const img = el.querySelector("img, video");
         if (img) gsap.fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
@@ -135,58 +135,15 @@ export function Motion() {
         },
       });
 
-      // Stacked cards: each card sticks, and sinks back as the next slides over it.
-      ScrollTrigger.matchMedia({
-        "(min-width: 900px)": () => {
-          gsap.utils.toArray<HTMLElement>("[data-fx='stack']").forEach((stack) => {
-            const cards = Array.from(stack.querySelectorAll<HTMLElement>("[data-fx-card]"));
-            cards.slice(0, -1).forEach((card, i) => {
-              gsap.to(card, {
-                scale: 0.92,
-                filter: "brightness(0.45)",
-                ease: "none",
-                scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 15%", scrub: true },
-              });
-            });
-          });
-        },
-      });
-
       // Vertical progress lines that draw as a sequence is read.
       gsap.utils.toArray<HTMLElement>("[data-fx='draw']").forEach((el) => {
         gsap.fromTo(el, { scaleY: 0 }, { scaleY: 1, ease: "none", transformOrigin: "top", scrollTrigger: { trigger: el.parentElement ?? el, start: "top 70%", end: "bottom 60%", scrub: true } });
       });
     });
 
-    // Cards lean toward the cursor, with their contents shifting in depth.
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const tilts = fine ? Array.from(document.querySelectorAll<HTMLElement>("[data-tilt]")) : [];
-    const onMove = (e: PointerEvent) => {
-      const el = e.currentTarget as HTMLElement;
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty("--rx", `${(-y * 7).toFixed(2)}deg`);
-      el.style.setProperty("--ry", `${(x * 9).toFixed(2)}deg`);
-      el.style.setProperty("--px", x.toFixed(3));
-      el.style.setProperty("--py", y.toFixed(3));
-    };
-    const onLeave = (e: PointerEvent) => {
-      const el = e.currentTarget as HTMLElement;
-      ["--rx", "--ry", "--px", "--py"].forEach((k) => el.style.removeProperty(k));
-    };
-    tilts.forEach((el) => {
-      el.addEventListener("pointermove", onMove);
-      el.addEventListener("pointerleave", onLeave);
-    });
-
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => {
       window.clearTimeout(refresh);
-      tilts.forEach((el) => {
-        el.removeEventListener("pointermove", onMove);
-        el.removeEventListener("pointerleave", onLeave);
-      });
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
